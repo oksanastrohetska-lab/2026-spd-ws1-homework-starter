@@ -30,4 +30,22 @@ describe("tasks", () => {
     const t = createTask(db, { title: "Path rule" });
     expect(() => moveTask(db, t.id, "done")).toThrow(RuleViolation);
   });
+
+  describe("estimateHours (TASK-7)", () => {
+    const message = "estimateHours must be a whole number 1..40";
+    const create = (estimateHours?: unknown) => createTask(db, { title: "Estimate", estimateHours: estimateHours as number });
+
+    it.each([1, 40])("accepts %s", (n) => {
+      expect(create(n).estimateHours).toBe(n);
+    });
+
+    it.each([0, 41, 1.5, "3", "abc"])("rejects %j and stores nothing", (value) => {
+      expect(() => create(value)).toThrow(new RuleViolation(message));
+      expect(listTasks(db)).toHaveLength(0);
+    });
+
+    it("creates a task without an estimate with estimateHours null", () => {
+      expect(create().estimateHours).toBeNull();
+    });
+  });
 });
