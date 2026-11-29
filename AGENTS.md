@@ -23,6 +23,7 @@ Needs Node 22.13+.
 - Do not modify unrelated files.
 - Run `npm test` and `npm run typecheck` before reporting a task as complete.
 - Do not merge or push without human approval.
+- Commit with trailers (`Refs:`, `Assisted-by:`, `Evidence:`); see `.claude/rules/commits.md`.
 
 ## Workflow
 
